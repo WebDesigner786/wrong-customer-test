@@ -1,0 +1,4 @@
+Semgrep rule packs used for the published results (downloaded 2026-12-27), SHA-256:
+p/default 4a43258cf315397d8c8b676f206573a6083b4e72ec6caa9f9195985bc6c6445f
+p/typescript 51d46dd13e59ca19d49e4e0d1152e15a08b5c67fad8b951cc1c103e5eb59e0b0
+p/nextjs a1ea6d3d1ee0db032f0214490ffdd783779182a614d6e3a9a76ce5bf69e17c0b
