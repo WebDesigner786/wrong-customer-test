@@ -47,7 +47,8 @@ Its misses have understandable reasons:
   on what the column means.
 
 Its two false alarms are mild, and both state something true. S01 is an INFO note that a table has RLS and no policy, which is worth
-a look and is intended here. S05 is a warning that signed-in users can call a privileged function. It
+a look and is intended here. S05 has two warnings: anyone, signed in or
+not, can call a privileged function. It
 cannot read the check inside the function, so the safe function (S05) and the leaky one (L05) get the
 same warning. After the L05 fix, the warning for L05 is gone and the one for S05 stays.
 
@@ -90,8 +91,8 @@ PostgreSQL then reuses `USING`.
 
 ## Limits
 
-One run per tool, one small app, leaks chosen by an author who had read splinter's rules and who
-offers paid checks. Paid and account-based tools were not tested (list in METHOD.md), so nothing here
+One run per tool, one small app, leaks chosen by an author who had read splinter's rules and who would like to
+be paid to run such checks. Paid and account-based tools were not tested (list in METHOD.md), so nothing here
 says they would miss these leaks.
 
 ## Changes after the first tool run

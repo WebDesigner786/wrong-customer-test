@@ -127,5 +127,3 @@ Corrections are welcome, especially from the makers of the tools.
 
 The code is under the [MIT licence](LICENSE). The raw splinter output quotes splinter's own texts, see
 [NOTICE.md](NOTICE.md).
-
-MIT licence.
