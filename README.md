@@ -9,12 +9,17 @@ planted ways to get it wrong, and a table of which free checking tools notice ea
 1. The demo is a made-up repair-shop app shared by two made-up companies.
 2. It has 12 real leaks: in each, someone at company A truly reads or changes company B's data.
 3. It has 12 look-alikes: code that looks dangerous and is safe, to count false alarms.
-4. We tried two free tools with default settings: splinter (Supabase) and Semgrep Community Edition.
-5. splinter caught 5 of the 11 leaks it can see (it cannot see server code).
-6. It raised 2 false alarms: one note and one warning.
-7. Semgrep reported nothing on the app. It does not read SQL, so only 1 leak was in its reach.
-8. The leaks nobody caught depend on what your rules are meant to do, which a tool cannot know.
-9. What found all 12 here: tests that sign in as one company and try to reach the other.
+4. We tried two free tools with default settings: splinter (Supabase) and Semgrep Community Edition
+   (for Semgrep: three rule packs we chose, without an account).
+5. splinter caught 5 of the 11 leaks in its reach (it cannot see server code). Two of its six misses,
+   L02 and L09, are kinds of rule it skips by design.
+6. It flagged 2 safe look-alikes: one note and one warning, both factually true but intended here.
+7. Semgrep reported nothing on the app. It has no SQL parser, so only 1 leak was in its reach, and its
+   Next.js rule pack came back empty without an account. **This says little about Semgrep.**
+8. Most leaks these two did not report depend on what your app's rules are meant to do, which is hard
+   for a general tool to know.
+9. What showed all 12 here: tests that sign in as one company and try to reach the other. They were
+   written by the same author who planted the leaks, so this is no contest between tests and tools.
 10. This is a small demo, not a benchmark, and not a certified penetration test.
 
 ## The result
@@ -115,8 +120,12 @@ npm run all            # types, tests, both tools, and rebuilds the tables
 
 ## Who made it
 
-Muhammad Abdullah, a first-year computer science student, built this with Claude Code. He offers paid
-checks of this kind, so he has an interest in the result: please re-run it and judge for yourself.
+Muhammad Abdullah, a first-year computer science student, made this with Claude Code (an AI coding
+tool), which wrote the code. He does freelance work and would like to be paid to run checks like this
+(none sold yet), so he has an interest in the result: please re-run it and judge for yourself.
 Corrections are welcome, especially from the makers of the tools.
+
+The code is under the [MIT licence](LICENSE). The raw splinter output quotes splinter's own texts, see
+[NOTICE.md](NOTICE.md).
 
 MIT licence.

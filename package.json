@@ -1,6 +1,6 @@
 {
   "name": "wrong-customer-test",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Twelve planted tenant-isolation leaks, and which free checking tools catch them.",
   "license": "MIT",

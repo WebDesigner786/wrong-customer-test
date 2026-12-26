@@ -93,7 +93,7 @@ const behind = [
     .map((i) => row([i.id, ...tools.map((t) => rules(t, i).join(', ') || '-')])),
 ].join('\n');
 const other = tools
-  .map((t) => `- ${t.name}: still reports after the fix: ${summary[t.key].stillReportedAfterFix.join(', ') || 'none'}. Security findings on the correct base app: ${summary[t.key].otherFindings.join('; ') || 'none'}.`)
+  .map((t) => `- ${t.name}: still reports after the fix: ${summary[t.key].stillReportedAfterFix.join(', ') || 'none'}. Security findings outside the 24 items: ${summary[t.key].otherFindings.join('; ') || 'none'}.`)
   .join('\n');
 
 const blocks = {

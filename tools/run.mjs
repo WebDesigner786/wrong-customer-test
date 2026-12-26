@@ -22,6 +22,8 @@ async function splinter(name, fixed) {
   console.log(name, table.rows.length, 'findings');
 }
 
+const brief = ({ check_id, path, start, extra }) => ({ check_id, path, line: start.line, severity: extra.severity });
+
 function scan(name, target) {
   const bin = process.platform === 'win32' ? '.venv/Scripts/semgrep.exe' : '.venv/bin/semgrep';
   const args = ['scan', '--json', '--quiet', '--metrics=off', '--disable-version-check', '--no-rewrite-rule-ids', '--jobs=1'];
@@ -32,7 +34,9 @@ function scan(name, target) {
     env: { ...process.env, PYTHONUTF8: '1' },
   });
   const { version, results, errors, paths } = JSON.parse(out);
-  save(name, { version, results, errors, scanned: paths.scanned });
+  // The control only proves that the rules work, so it keeps no rule texts (Semgrep's rules have their own licence).
+  const kept = name === 'semgrep-control' ? results.map(brief) : results;
+  save(name, { version, results: kept, errors, scanned: paths.scanned });
   console.log(name, results.length, 'findings,', paths.scanned.length, 'files,', errors.length, 'errors');
 }
 

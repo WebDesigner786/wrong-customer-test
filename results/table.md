@@ -43,5 +43,5 @@
 | S01 | `rls_enabled_no_policy` | - |
 | S05 | `anon_security_definer_function_executable`, `authenticated_security_definer_function_executable` | - |
 
-- splinter (Supabase): still reports after the fix: none. Security findings on the correct base app: none.
-- Semgrep CE: still reports after the fix: none. Security findings on the correct base app: none.
+- splinter (Supabase): still reports after the fix: none. Security findings outside the 24 items: none.
+- Semgrep CE: still reports after the fix: none. Security findings outside the 24 items: none.

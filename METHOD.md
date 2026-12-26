@@ -7,8 +7,8 @@ Any later change to them is visible in that history and listed in `RESULTS.md`.
 ## Who made this, and why you should know
 
 Muhammad Abdullah, a first-year computer science student, built it with Claude Code (an AI coding
-assistant). **He offers paid checks of this kind**, so he has an interest in showing that tools do not
-catch everything. Weigh the results with that in mind, and re-run them yourself.
+assistant). **He would like to be paid to run checks like this (none sold yet)**, so he has an interest
+in showing that tools do not catch everything. Weigh the results with that in mind, and re-run them yourself.
 
 The same author chose the leaks, wrote the matching rules, and had read the published rule list of
 splinter before writing them. So this is not a blind test. It is a small demo set, not a benchmark of
@@ -59,6 +59,9 @@ the fixed app. Semgrep runs with metrics off and local rule files, so no code le
 The rule packs are downloaded on the day of setup and can change later; `npm run tools:setup` prints
 their SHA-256. The hashes used for the published results are in `results/rule-packs.txt`.
 
+Note added after the run: the packs were downloaded without a Semgrep account. `p/nextjs` came back
+with no rules in it, and the other two reported rules not included.
+
 ## Scoring (applied by a script, only to security findings)
 
 A finding belongs to an item when it names that item's database object, or (Semgrep) its file.
@@ -94,7 +97,7 @@ Also recorded: leaks still reported after the fix, and security findings on the 
 | [Aikido](https://www.aikido.dev/) | Needs an account and code upload |
 | [Snyk Code](https://docs.snyk.io/scan-with-snyk/snyk-code) | Needs an account and code upload |
 | [CodeQL](https://codeql.github.com/docs/codeql-overview/about-codeql/) | Large install, and its [licence](https://github.com/github/codeql-cli-binaries/blob/main/LICENSE.md) limits free use; not run |
-| [rlsgrid](https://pypi.org/project/rlsgrid/) and other small RLS testing packages | We install only tools from established publishers |
+| [rlsgrid](https://pypi.org/project/rlsgrid/) and other small RLS testing packages | We did not install small packages we had not vetted |
 | [pgTAP](https://pgtap.org/) | A framework for writing your own tests, not a checker |
 | [Squawk](https://squawkhq.com/) | Aimed at safe database migrations, not at who can see which row |
 
