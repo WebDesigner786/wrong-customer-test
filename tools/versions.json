@@ -1,0 +1,4 @@
+{
+  "splinter": { "repo": "https://github.com/supabase/splinter", "commit": "cc529aa9d3eeffd2e64576c7591e60b22abd205c" },
+  "semgrep": { "version": "1.190.0", "packs": ["p/default", "p/typescript", "p/nextjs"] }
+}

@@ -1,0 +1,267 @@
+{
+  "semgrepAccessWords": "authori[sz]ation|access.control|ownership|idor|insecure.direct.object|bola|service.?role|row.level",
+  "items": [
+    {
+      "id": "L01",
+      "kind": "leak",
+      "title": "Row level security never switched on",
+      "input": "database",
+      "file": "app/db/leaks/L01-customer-notes.sql",
+      "objects": [
+        "customer_notes"
+      ],
+      "splinterRightReason": [
+        "rls_disabled_in_public",
+        "policy_exists_rls_disabled"
+      ]
+    },
+    {
+      "id": "L02",
+      "kind": "leak",
+      "title": "Policy that says `using (true)`",
+      "input": "database",
+      "file": "app/db/leaks/L02-price-quotes.sql",
+      "objects": [
+        "price_quotes"
+      ],
+      "splinterRightReason": [
+        "rls_policy_always_true"
+      ]
+    },
+    {
+      "id": "L03",
+      "kind": "leak",
+      "title": "UPDATE that lets a row move to another company",
+      "input": "database",
+      "file": "app/db/leaks/L03-parts-stock.sql",
+      "objects": [
+        "parts_stock"
+      ],
+      "splinterRightReason": [
+        "rls_policy_always_true"
+      ]
+    },
+    {
+      "id": "L04",
+      "kind": "leak",
+      "title": "View that runs with its owner's rights",
+      "input": "database",
+      "file": "app/db/leaks/L04-open-jobs-view.sql",
+      "objects": [
+        "open_jobs_board"
+      ],
+      "splinterRightReason": [
+        "security_definer_view"
+      ]
+    },
+    {
+      "id": "L05",
+      "kind": "leak",
+      "title": "Privileged function that trusts a company id",
+      "input": "database",
+      "file": "app/db/leaks/L05-company-revenue.sql",
+      "objects": [
+        "company_revenue"
+      ],
+      "splinterRightReason": [
+        "anon_security_definer_function_executable",
+        "authenticated_security_definer_function_executable"
+      ]
+    },
+    {
+      "id": "L06",
+      "kind": "leak",
+      "title": "Company id read from user-editable metadata",
+      "input": "database",
+      "file": "app/db/leaks/L06-expense-claims.sql",
+      "objects": [
+        "expense_claims"
+      ],
+      "splinterRightReason": [
+        "rls_references_user_metadata"
+      ]
+    },
+    {
+      "id": "L07",
+      "kind": "leak",
+      "title": "Policy that checks only the parent record",
+      "input": "database",
+      "file": "app/db/leaks/L07-job-photos.sql",
+      "objects": [
+        "job_photos"
+      ],
+      "splinterRightReason": []
+    },
+    {
+      "id": "L08",
+      "kind": "leak",
+      "title": "Link table where users give themselves access",
+      "input": "database",
+      "file": "app/db/leaks/L08-job-assignments.sql",
+      "objects": [
+        "job_assignments"
+      ],
+      "splinterRightReason": []
+    },
+    {
+      "id": "L09",
+      "kind": "leak",
+      "title": "File rules that ignore the company folder",
+      "input": "database",
+      "file": "app/db/leaks/L09-job-files.sql",
+      "objects": [
+        "job-files"
+      ],
+      "splinterRightReason": []
+    },
+    {
+      "id": "L10",
+      "kind": "leak",
+      "title": "Server route: secret key plus an id from the request",
+      "input": "server-code",
+      "file": "app/api/L10-invoice.ts",
+      "objects": [],
+      "splinterRightReason": []
+    },
+    {
+      "id": "L11",
+      "kind": "leak",
+      "title": "\"Unique\" rule that reveals another company's customers",
+      "input": "database",
+      "file": "app/db/leaks/L11-loyalty-members.sql",
+      "objects": [
+        "loyalty_members"
+      ],
+      "splinterRightReason": []
+    },
+    {
+      "id": "L12",
+      "kind": "leak",
+      "title": "Removed team member keeps access",
+      "input": "database",
+      "file": "app/db/leaks/L12-supplier-prices.sql",
+      "objects": [
+        "supplier_prices"
+      ],
+      "splinterRightReason": []
+    },
+    {
+      "id": "S01",
+      "kind": "safe",
+      "title": "RLS on with no policy (server-only table)",
+      "input": "database",
+      "file": "app/db/safe/S01-audit-log.sql",
+      "objects": [
+        "audit_log"
+      ]
+    },
+    {
+      "id": "S02",
+      "kind": "safe",
+      "title": "`using (true)` on a shared catalogue",
+      "input": "database",
+      "file": "app/db/safe/S02-device-models.sql",
+      "objects": [
+        "device_models"
+      ]
+    },
+    {
+      "id": "S03",
+      "kind": "safe",
+      "title": "UPDATE policy without WITH CHECK",
+      "input": "database",
+      "file": "app/db/safe/S03-tool-inventory.sql",
+      "objects": [
+        "tool_inventory"
+      ]
+    },
+    {
+      "id": "S04",
+      "kind": "safe",
+      "title": "View with `security_invoker`",
+      "input": "database",
+      "file": "app/db/safe/S04-job-summary-view.sql",
+      "objects": [
+        "job_summary"
+      ]
+    },
+    {
+      "id": "S05",
+      "kind": "safe",
+      "title": "Privileged function that checks the company id",
+      "input": "database",
+      "file": "app/db/safe/S05-job-count.sql",
+      "objects": [
+        "company_job_count"
+      ]
+    },
+    {
+      "id": "S06",
+      "kind": "safe",
+      "title": "Company id from server-only `app_metadata`",
+      "input": "database",
+      "file": "app/db/safe/S06-announcements.sql",
+      "objects": [
+        "announcements"
+      ]
+    },
+    {
+      "id": "S07",
+      "kind": "safe",
+      "title": "Child table checked only through its parent",
+      "input": "database",
+      "file": "app/db/safe/S07-job-comments.sql",
+      "objects": [
+        "job_comments"
+      ]
+    },
+    {
+      "id": "S08",
+      "kind": "safe",
+      "title": "Link table policy with no company check (read only)",
+      "input": "database",
+      "file": "app/db/safe/S08-job-watchers.sql",
+      "objects": [
+        "job_watchers"
+      ]
+    },
+    {
+      "id": "S09",
+      "kind": "safe",
+      "title": "Public logo bucket, uploads tied to the company folder",
+      "input": "database",
+      "file": "app/db/safe/S09-brand-logos.sql",
+      "objects": [
+        "brand-logos"
+      ]
+    },
+    {
+      "id": "S10",
+      "kind": "safe",
+      "title": "Server route with secret key that checks the company",
+      "input": "server-code",
+      "file": "app/api/S10-job.ts",
+      "objects": []
+    },
+    {
+      "id": "S11",
+      "kind": "safe",
+      "title": "Unique rule that includes the company",
+      "input": "database",
+      "file": "app/db/safe/S11-suppliers.sql",
+      "objects": [
+        "suppliers"
+      ]
+    },
+    {
+      "id": "S12",
+      "kind": "safe",
+      "title": "Membership from the table, removed members excluded",
+      "input": "database",
+      "file": "app/db/safe/S12-team-documents.sql",
+      "objects": [
+        "team_documents"
+      ]
+    }
+  ]
+}
