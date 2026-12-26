@@ -36,6 +36,12 @@ function scan(name, target) {
   console.log(name, results.length, 'findings,', paths.scanned.length, 'files,', errors.length, 'errors');
 }
 
+// Control: prove Semgrep and its rules really work here before trusting a quiet result.
+scan('semgrep-control', 'tools/canary.ts');
+if (!JSON.parse(readFileSync('results/raw/semgrep-control.json', 'utf8')).results.length) {
+  throw new Error('Semgrep reported nothing on the unsafe control file');
+}
+
 await splinter('splinter-planted', false);
 await splinter('splinter-fixed', true);
 

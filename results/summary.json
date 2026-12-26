@@ -1,0 +1,24 @@
+{
+  "splinter": {
+    "leaksInScope": 11,
+    "caught": 5,
+    "partly": 0,
+    "missed": 6,
+    "outOfScope": 1,
+    "safeInScope": 11,
+    "falseAlarms": 2,
+    "stillReportedAfterFix": [],
+    "otherFindings": []
+  },
+  "semgrep": {
+    "leaksInScope": 1,
+    "caught": 0,
+    "partly": 0,
+    "missed": 1,
+    "outOfScope": 11,
+    "safeInScope": 1,
+    "falseAlarms": 0,
+    "stillReportedAfterFix": [],
+    "otherFindings": []
+  }
+}
