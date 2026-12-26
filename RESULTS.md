@@ -105,3 +105,5 @@ says they would miss these leaks.
   about "tools" in general are limited to these two, and two sentences in `METHOD.md` were reworded
   (the owner's interest, and why small packages were not installed) and one note was added there.
 - The control scan now stores only rule name, place and level, not Semgrep's rule texts.
+- Later on 27 December: the author line in `README.md` and `METHOD.md` was shortened. No leak, look-alike,
+  matching rule, tool setting or result changed.

@@ -6,8 +6,7 @@ Any later change to them is visible in that history and listed in `RESULTS.md`.
 
 ## Who made this, and why you should know
 
-Muhammad Abdullah, a first-year computer science student, built it with Claude Code (an AI coding
-assistant). **He would like to be paid to run checks like this (none sold yet)**, so he has an interest
+This is a project by Muhammad Abdullah, a first-year computer science student. **He would like to be paid to run checks like this (none sold yet)**, so he has an interest
 in showing that tools do not catch everything. Weigh the results with that in mind, and re-run them yourself.
 
 The same author chose the leaks, wrote the matching rules, and had read the published rule list of

@@ -120,8 +120,7 @@ npm run all            # types, tests, both tools, and rebuilds the tables
 
 ## Who made it
 
-Muhammad Abdullah, a first-year computer science student, made this with Claude Code (an AI coding
-tool), which wrote the code. He does freelance work and would like to be paid to run checks like this
+This is a project by Muhammad Abdullah, a first-year computer science student. He does freelance work and would like to be paid to run checks like this
 (none sold yet), so he has an interest in the result: please re-run it and judge for yourself.
 Corrections are welcome, especially from the makers of the tools.
 
